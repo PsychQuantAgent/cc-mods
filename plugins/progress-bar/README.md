@@ -74,7 +74,7 @@ mod 看不到程式內部,只讀程式寫出來的輸出:
 在 Claude Code 的提示列輸入:
 
 ```
-/plugin marketplace add PsychQuant/cc-mods
+/plugin marketplace add PsychQuantAgent/cc-mods
 /plugin install progress-bar@cc-mods
 ```
 
