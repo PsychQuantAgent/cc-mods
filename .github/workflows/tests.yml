@@ -1,0 +1,28 @@
+# Runs the tests of every mod here with the command README.md names.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+# A new commit on a pull request ends the run of the one before it.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: npm install --global @anthropic-ai/claude-code
+      - run: |
+          status=0
+          for plugin in plugins/*/; do
+            echo "== $plugin"; claude plugin validate "$plugin" && claude plugin test "$plugin" || status=1
+          done
+          exit $status
