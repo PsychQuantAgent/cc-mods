@@ -6,7 +6,7 @@ Claude Code 的 mod 集。mod 是用 function hooks(TypeScript 的 hooks module)
 ## 安裝
 
 ```
-/plugin marketplace add PsychQuant/cc-mods
+/plugin marketplace add PsychQuantAgent/cc-mods
 /plugin install <mod>@cc-mods
 ```
 
